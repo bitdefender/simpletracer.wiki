@@ -20,7 +20,7 @@ Where:
 
 - **<block_cost>** is the basic block's "cost". So far this corresponds to the number of executed instructions, but may change or be configurable in future versions.
 
-Please see [usage](/symexec/simpletracer/wiki/Usage) for a detailed description of the command-line arguments.
+Please see [usage](teodor-stoenescu/simpletracer/wiki/Usage) for a detailed description of the command-line arguments.
 
 ## Getting started 
 
