@@ -27,5 +27,5 @@ Taint propagation needs means to cut data or to concatenate data. Consider you h
 ```mov eax, 0```
 ```mov al, byte[ebp + 8]```
 Concatenation happens between three bytes of 0x00 (most significant) and one byte representing the actual tainted data from input (least significant byte).
-3. Const value used in tainted index propagation ```I[k] <= const <constant value>```, where I[k] is the tainted index that refers to the const value. This is a system artifice used to allow extraction and concatenation of data with arbitrary constant values.
+3. Const value used in tainted index propagation ```I[k] <= const \<constant value\>```, where I[k] is the tainted index that refers to the const value. This is a system artifice used to allow extraction and concatenation of data with arbitrary constant values.
 4. Execute taint propagation ```I[k] <= <flagname>:I[q] | I[p]```, where I[k] is the tainted index, <flagname>:I[q] represents the tainted flag along tainted index corresponding to flag. I[p] represents the tainted index corresponding to a generic tainted operand. 
