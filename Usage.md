@@ -25,7 +25,7 @@ Taint propagation needs means to cut data or to concatenate data. Consider you h
 1. Extract propagation ```I[k] <= I[index][offset:size]```, where I[k] represents the tainted index, I[index] represents the tainted index that needs the extract operation, offset is the offset inside I[index] where we start the cut and size is the number of bytes we want to cut starting with offset. All these operations are referred in little endian layout. Considering you need to cut first byte of a double word stored in memory, the associated extract propagation is: ```I[k] <= I[index][0:8]```.
 2. Concat propagation ```I[k] <= I[p] ++ I[q]```, where I[k] is the tainted index, I[p] is first concatenation operator and I[q] second operator. One x86 instruction that generates this taint propagation is:
 ```mov eax, 0```
-```mov al, byte[ebp + 8]``
+```mov al, byte[ebp + 8]```
 Concatenation happens between three bytes of 0x00 (most significant) and one byte representing the actual tainted data from input (least significant byte).
-3. Const value used in tainted index propagation ```I[k] <= const <constant value>, where I[k] is the tainted index that refers to the const value. This is a system artifice used to allow extraction and concatenation of data with arbitrary constant values.
+3. Const value used in tainted index propagation ```I[k] <= const <constant value>```, where I[k] is the tainted index that refers to the const value. This is a system artifice used to allow extraction and concatenation of data with arbitrary constant values.
 4. Execute taint propagation ```I[k] <= <flagname>:I[q] | I[p]```, where I[k] is the tainted index, <flagname>:I[q] represents the tainted flag along tainted index corresponding to flag. I[p] represents the tainted index corresponding to a generic tainted operand. 
