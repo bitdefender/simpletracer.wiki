@@ -35,3 +35,5 @@ Concatenation happens between three bytes of 0x00 (most significant) and one byt
 
 
 *  Execute taint propagation ```I[k] <= <flagname>:I[q] | I[p]```, where I[k] is the tainted index, `<flagname>`:I[q] represents the tainted flag along tainted index corresponding to flag. I[p] represents the tainted index corresponding to a generic tainted operand. 
+
+## Z3 tracing ##
