@@ -1,5 +1,23 @@
 The tracer.simple can trace small binary payloads. Below is an explanation of the main functionality.
 
+# Configuration
+
+## River.sdk
+
+`git clone https://github.com/teodor-stoenescu/river.sdk.git`  
+`# follow readme instructions`
+
+## Simpletracer
+`git clone https://github.com/teodor-stoenescu/simpletracer.git`  
+`git submodule init`  
+`git submodule update --remote --recursive`  
+`# clone https://github.com/Z3Prover/z3.git and follow the instructions`  
+`export Z3_ROOT_PATH=<z3 install path>`  
+`mkdir build; cd build`  
+`cmake -DCMAKE_INSTALL_PREFIX=. ..`  
+`make`  
+`python -c "print 'A' * 100" | ./bin/river.tracer -p <target file>`  
+
 ## Tracing mode ##
 The tracing mode can be either inprocess or extern. Inprocess tracing involves loading a shared object as payload while extern execution involves creating a separate process.
 
